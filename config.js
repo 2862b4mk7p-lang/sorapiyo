@@ -7,7 +7,7 @@ var SITE_CONFIG = {
 
   // ---- bot認証（Cloudflare Turnstile）-------------------------------
   turnstile: {
-    siteKey: "",        // ★Turnstileの「サイトキー」を入れる。空のままだとbot認証なし
+    siteKey: "0x4AAAAAAFgrWVzr5n9niR7_",        // ★Turnstileの「サイトキー」を入れる。空のままだとbot認証なし
     ttlMinutes: 60      //   一度通ってから、また確認するまでの時間（分）
   },
 
