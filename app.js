@@ -148,12 +148,12 @@
       var el = this;
       setTimeout(function () { el.classList.remove('spin'); }, 1200);
       burst(40);
-      say('ぴよっ！ 隠しギミック発見 🐣');
+      say('hi');
     }
   });
 
   // 2. 「10億歳」をクリック
-  var ageMsgs = ['10億歳だよ', 'ほんとは数えてない', '永遠の10億歳', 'ババアって言った？', 'ぴよ〜'];
+  var ageMsgs = ['10億歳らしい', 'こんにちはなんですか?', '永遠の10億歳'];
   var ai = 0;
   $('age').addEventListener('click', function () {
     say(ageMsgs[ai++ % ageMsgs.length]);
@@ -161,7 +161,7 @@
 
   // 3. 推しをクリック → ハート
   $('oshi').addEventListener('click', function () {
-    say('山田ハジメ、だいすき 💙');
+    say('？');
     burst(14);
   });
 
@@ -186,9 +186,9 @@
   var kpos = 0;
   // 6. 文字入力で発動する合言葉
   var secrets = {
-    hajime: function () { say('山田ハジメ最高！'); burst(20); },
-    sora: function () { say('そらぴよだよ〜 🐣'); },
-    piyo: function () { say('ぴよぴよ'); burst(10); }
+    hajime: function () { say(''); burst(20); },
+    sora: function () { say('sora'); },
+    piyo: function () { say('sorapiyo'); burst(10); }
   };
   var typed = '';
   document.addEventListener('keydown', function (e) {
@@ -199,7 +199,7 @@
         kpos = 0;
         document.body.classList.toggle('night');
         burst(60);
-        say('コナミコマンド成功！ 夜空モード 🌙');
+        say('夜空モード');
       }
     } else {
       kpos = (k === konami[0]) ? 1 : 0;
