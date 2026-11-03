@@ -19,3 +19,4 @@ var SITE_CONFIG = {
     fallback: "えらー"   // 一言が読めなかったときに出す文
   }
 };
+
