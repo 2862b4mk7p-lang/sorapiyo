@@ -2,10 +2,11 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
 
-    // --- 右クリック・文字選択・ドラッグ・コピーを禁止 ---
+  // --- 右クリック・文字選択・ドラッグ・コピーを禁止 ---
   ['contextmenu', 'selectstart', 'dragstart', 'copy', 'cut'].forEach(function (ev) {
     document.addEventListener(ev, function (e) { e.preventDefault(); });
   });
+
 
   // --- 背景動画（YouTube。設定エラー等で再生できないときは予備のmp4に自動で切り替え） ---
   var YT_ID = 'yqatnoV_nQY';
@@ -75,6 +76,44 @@
       .then(function () { clearTimeout(to); });
   })();
 
+  // --- サイト設定（プロフィール・SNS・好き嫌い・ルールのリンク）を管理ページの内容で上書き ---
+  (function () {
+    var cfg = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.hitokoto) || {};
+    var api = (cfg.api || '').replace(/\/+$/, '');
+    if (!api) return;
+    var okUrl = function (u) { return /^https?:\/\//i.test(u || ''); };
+    function setText(id, v) { var e = $(id); if (e && v) e.textContent = v; }
+    function fillLinks(box, list) {
+      if (!box || !list || !list.length) return;
+      box.textContent = '';
+      list.forEach(function (l) {
+        if (!l || !l.label || !okUrl(l.url)) return;
+        var a = document.createElement('a');
+        a.href = l.url; a.textContent = l.label;
+        a.target = '_blank'; a.rel = 'noopener noreferrer';
+        box.appendChild(a);
+      });
+    }
+    function fillTags(id, list) {
+      var ul = $(id);
+      if (!ul || !list || !list.length) return;
+      ul.textContent = '';
+      list.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    }
+    fetch(api + '/content/site', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || typeof d !== 'object') return;
+        var p = d.profile || {};
+        setText('title', p.name); setText('kana', p.kana);
+        setText('bday', p.birthday); setText('age', p.age); setText('oshi', p.oshi);
+        fillLinks($('sns'), d.sns);
+        fillTags('likes', d.likes); fillTags('dislikes', d.dislikes);
+        if (okUrl(d.ruleUrl) && $('rulebtn')) $('rulebtn').href = d.ruleUrl;
+      })
+      .catch(function () { /* 失敗しても、HTMLに書いてある初期の内容のまま表示する */ });
+  })();
+
   // --- トースト ---
   var toast = $('toast'), tt;
   function say(msg) {
@@ -109,12 +148,12 @@
       var el = this;
       setTimeout(function () { el.classList.remove('spin'); }, 1200);
       burst(40);
-      say('hi');
+      say('ぴよっ！ 隠しギミック発見 🐣');
     }
   });
 
   // 2. 「10億歳」をクリック
-  var ageMsgs = ['10億歳', 'ははは', '永遠の10億歳', 'ババアって言った？', 'hahahahhaha'];
+  var ageMsgs = ['10億歳だよ', 'ほんとは数えてない', '永遠の10億歳', 'ババアって言った？', 'ぴよ〜'];
   var ai = 0;
   $('age').addEventListener('click', function () {
     say(ageMsgs[ai++ % ageMsgs.length]);
@@ -122,7 +161,7 @@
 
   // 3. 推しをクリック → ハート
   $('oshi').addEventListener('click', function () {
-    say('ふへへへへ');
+    say('山田ハジメ、だいすき 💙');
     burst(14);
   });
 
@@ -147,8 +186,8 @@
   var kpos = 0;
   // 6. 文字入力で発動する合言葉
   var secrets = {
-    hajime: function () { say('山田ハジメ'); burst(20); },
-    sora: function () { say('そらぴよ'); },
+    hajime: function () { say('山田ハジメ最高！'); burst(20); },
+    sora: function () { say('そらぴよだよ〜 🐣'); },
     piyo: function () { say('ぴよぴよ'); burst(10); }
   };
   var typed = '';
@@ -160,7 +199,7 @@
         kpos = 0;
         document.body.classList.toggle('night');
         burst(60);
-        say('夜空モード');
+        say('コナミコマンド成功！ 夜空モード 🌙');
       }
     } else {
       kpos = (k === konami[0]) ? 1 : 0;
@@ -181,5 +220,5 @@
   }
 
   // 8. 開発者ツールのコンソールにもこっそりメッセージ
-  console.log('%cやあクソ野郎ども', 'font-size:18px;color:#6cf');
+  console.log('%cぴよっ！ 見つけちゃった？', 'font-size:18px;color:#6cf');
 })();
