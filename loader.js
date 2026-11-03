@@ -35,7 +35,7 @@
   setTimeout(function () { forced = true; }, MAX_WAIT);
 
   var minMs = seen ? 500 : 1500, creep = seen ? 500 : 1400;
-  var p = 0, t0 = performance.now(), last = t0, done = false;
+  var p = 0, t0 = performance.now(), last = t0, done = false, holdCap = null;
 
   function draw() {
     bar.setAttribute('stroke-dashoffset', String(CIRC * (1 - p / 100)));
@@ -59,6 +59,7 @@
     last = now;
     var ready = (forced || (domOk && logoOk)) && t >= minMs;
     var target = ready ? 100 : 96 * (1 - Math.exp(-t / creep));
+    if (holdCap !== null) { target = Math.min(target, holdCap); if (target < p) target = p; }  // bot認証待ちなどで止める間
     var tau = ready ? 140 : 220;
     p += (target - p) * (1 - Math.exp(-dt / tau));
     if (ready && p > 99.5) p = 100;
@@ -67,4 +68,13 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // 外部（gate.js）から、ローディングを途中で止めたり再開したりするためのAPI
+  window.PageLoader = {
+    hold: function (cap) { holdCap = cap; },
+    release: function () { holdCap = null; },
+    progress: function () { return p; },
+    root: function () { return el; },
+    isActive: function () { return !done && !el.classList.contains('hidden'); }
+  };
 })();
