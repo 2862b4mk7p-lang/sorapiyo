@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>えらー</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --blue: #65c9eb;
+  --dark: #38566b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  padding: 35px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 15% 20%, #d8f5ff, transparent 35%),
+    radial-gradient(circle at 85% 80%, #d9f4ff, transparent 35%),
+    #f8fdff;
+
+  /* 文字選択禁止 */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 右クリック禁止 */
+body, img {
+  -webkit-touch-callout: none;
+}
+
+.background-circle {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(112,210,243,.12);
+  pointer-events: none;
+}
+
+.circle1 {
+  width: 300px;
+  height: 300px;
+  top: -120px;
+  right: -80px;
+}
+
+.circle2 {
+  width: 220px;
+  height: 220px;
+  bottom: -100px;
+  left: -60px;
+}
+
+.sparkle {
+  position: fixed;
+  color: #8bd9f2;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.s1 { top: 17%; left: 13%; font-size: 25px; }
+.s2 { top: 70%; right: 14%; font-size: 19px; }
+.s3 { top: 28%; right: 20%; font-size: 15px; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(115,202,234,.25);
+  border-radius: 30px;
+  padding: 35px;
+  box-shadow: 0 20px 70px rgba(74,163,196,.12);
+  animation: appear .7s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.error-section {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 5px 10px 30px;
+}
+
+.character-area {
+  flex: 0 0 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.character-frame {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  padding: 9px;
+  background: linear-gradient(145deg,#b9edff,#e9faff);
+  box-shadow: 0 12px 35px rgba(75,181,217,.16);
+  animation: characterFloat 4s ease-in-out infinite;
+}
+
+.character {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+  pointer-events: none;
+}
+
+@keyframes characterFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.error-label {
+  display: inline-flex;
+  gap: 7px;
+  background: #e8f8ff;
+  color: #399ec6;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+
+.error-code {
+  display: inline-block;
+  font-size: clamp(75px,10vw,105px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -7px;
+  color: #62c7e9;
+  text-shadow: 4px 5px 0 #dff6ff;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  min-width: 100px;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: .2s;
+}
+
+.error-code.editing {
+  border-bottom: 4px dashed #65c9eb;
+  text-shadow: none;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  min-width: 180px;
+}
+
+h1 {
+  font-size: 21px;
+  margin-top: 17px;
+  font-weight: 800;
+}
+
+.description {
+  font-size: 12px;
+  line-height: 2;
+  color: #8298a7;
+  margin-top: 12px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.primary {
+  background: linear-gradient(135deg,#73d2f1,#55b8e1);
+  color: white;
+  box-shadow: 0 5px 15px rgba(77,182,220,.2);
+}
+
+.secondary {
+  background: #f0f9fc;
+  color: #6394aa;
+}
+
+.separator {
+  height: 1px;
+  background: #edf5f8;
+  margin: 5px 0 25px;
+}
+
+
+
+.game-section {
+  display: none;
+  animation: appear .45s ease both;
+}
+
+.game-section.active {
+  display: block;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.game-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.game-subtitle {
+  font-size: 11px;
+  color: #8ca7b6;
+  margin-top: 5px;
+}
+
+.game-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stat {
+  background: #f0f9fc;
+  padding: 8px 13px;
+  border-radius: 11px;
+  text-align: center;
+  min-width: 65px;
+}
+
+.stat-label {
+  font-size: 9px;
+  color: #99adba;
+}
+
+.stat-value {
+  font-size: 19px;
+  font-weight: 900;
+  color: #52b9df;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.game-field {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%,white 0 2px,transparent 3px),
+    radial-gradient(circle at 75% 70%,white 0 2px,transparent 3px),
+    linear-gradient(135deg,#d9f5ff,#c6edfb);
+  background-size: 100px 100px,130px 130px,auto;
+  border-radius: 17px;
+  border: 1px solid #d1edf8;
+}
+
+.game-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3;
+  background: rgba(239,250,255,.86);
+  text-align: center;
+  padding: 15px;
+}
+
+.game-message strong {
+  font-size: 16px;
+  color: #488eaa;
+}
+
+.game-message span {
+  font-size: 11px;
+  color: #8aa9b9;
+}
+
+.start-button {
+  background: #61c4e7;
+  color: white;
+  padding: 11px 26px;
+  margin-top: 5px;
+  border-radius: 10px;
+}
+
+.target {
+  position: absolute;
+  z-index: 2;
+  top: -45px;
+  font-size: 28px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  animation: fall linear forwards;
+  filter: drop-shadow(0 3px 3px rgba(70,150,180,.15));
+}
+
+@keyframes fall {
+  from { transform: translateY(-10px) rotate(0); }
+  to { transform: translateY(370px) rotate(180deg); }
+}
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  font-size: 10px;
+  color: #91aeba;
+}
+
+.game-footer b {
+  color: #57b8dc;
+}
+
+.score-pop {
+  position: absolute;
+  pointer-events: none;
+  color: #399ec6;
+  font-size: 17px;
+  font-weight: 900;
+  z-index: 4;
+  animation: pop .6s ease forwards;
+}
+
+@keyframes pop {
+  from { opacity: 1; transform: translateY(0) scale(.7); }
+  to { opacity: 0; transform: translateY(-35px) scale(1.2); }
+}
+
+
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.back-button {
+  background: #eff8fb;
+  color: #6994a7;
+}
+
+.game-mode-label {
+  font-size: 10px;
+  color: #a1b7c2;
+}
+
+.footer {
+  text-align: center;
+  color: #b2c8d2;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 22px;
+}
+
+
+@media(max-width:650px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .container {
+    padding: 23px 17px;
+    border-radius: 23px;
+  }
+
+  .error-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 5px 0 25px;
+  }
+
+  .character-area {
+    flex: none;
+  }
+
+  .character-frame {
+    width: 175px;
+    height: 175px;
+  }
+
+  .error-code {
+    font-size: 85px;
+  }
+
+  h1 { font-size: 19px; }
+
+  .buttons { justify-content: center; }
+
+  .game-header { align-items: flex-start; }
+
+  .stat {
+    min-width: 55px;
+    padding: 7px 9px;
+  }
+
+  .game-field { height: 240px; }
+
+  .game-controls {
+    align-items: center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-circle circle1"></div>
+<div class="background-circle circle2"></div>
+<div class="sparkle s1">✦</div>
+<div class="sparkle s2">✧</div>
+<div class="sparkle s3">✦</div>
+
+<main class="container">
+
+
+
+  <section class="error-section" id="errorSection">
+
+    <div class="character-area">
+      <div class="character-frame">
+        <img
+          class="character"
+          src="http://cdn.tunaisinbox.f5.si/files/image/icon/piyoico_400x400.jpg"
+          alt="Piyo"
+          draggable="false"
+        >
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="error-label">
+        ✦ PAGE NOT FOUND
+      </div>
+
+      <div
+        class="error-code"
+        id="errorCode"
+        role="textbox"
+        aria-label="エラー番号"
+        aria-readonly="true"
+        spellcheck="false"
+      >404</div>
+
+      <h1>あれれ？ページがないみたい…</h1>
+
+      <p class="description">
+        ごめんなさいっ！<br>
+        お探しのページは見つかりませんでした。<br>
+        URLが間違っているか、ページが移動した可能性があります。
+      </p>
+
+      <div class="buttons">
+        <button class="primary" onclick="retry()">
+          ↻ もう一度試す
+        </button>
+
+        <button class="secondary" onclick="goBack()">
+          ← 前のページへ
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="game-section" id="gameSection">
+
+    <div class="game-header">
+
+      <div>
+        <div class="game-title">✦ ぴよぴよキャッチ</div>
+        <div class="game-subtitle">
+          落ちてくる星をタップして集めよう！
+        </div>
+      </div>
+
+      <div class="game-stats">
+
+        <div class="stat">
+          <div class="stat-label">SCORE</div>
+          <div class="stat-value" id="score">0</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">TIME</div>
+          <div class="stat-value" id="time">30</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="game-field" id="gameField">
+
+      <div class="game-message" id="gameMessage">
+
+        <strong id="messageTitle">
+          星を集めてみよう！ ✨
+        </strong>
+
+        <span id="messageText">
+          30秒間で何個集められるかな？
+        </span>
+
+        <button class="start-button" id="startButton">
+          ゲームスタート
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="game-footer">
+      <span>✧ 星をタップすると +1 点</span>
+      <span>BEST : <b id="best">0</b></span>
+    </div>
+
+    
+
+    <div class="game-controls">
+
+      <button class="back-button" id="backToError">
+        ← 404に戻る
+      </button>
+
+      <span class="game-mode-label">
+        ミニゲーム
+      </span>
+
+    </div>
+
+  </section>
+
+  <div class="separator" id="separator"></div>
+
+  <div class="footer">
+    © 2026 tunaisinbox&sorapiyo All rights reserved.
+  </div>
+
+</main>
+
+<script>
+
+document.addEventListener("contextmenu", e => {
+  e.preventDefault();
+});
+
+document.addEventListener("dragstart", e => {
+  e.preventDefault();
+});
+
+const errorCode = document.getElementById("errorCode");
+
+const errorSection = document.getElementById("errorSection");
+const gameSection = document.getElementById("gameSection");
+const separator = document.getElementById("separator");
+
+let isEditing = false;
+let clickCount = 0;
+let clickTimer = null;
+
+errorCode.addEventListener("click", () => {
+
+  if (isEditing) return;
+
+  clickCount++;
+
+  if (clickCount === 2) {
+    clearTimeout(clickTimer);
+    clickCount = 0;
+    startEditing();
+    return;
+  }
+
+  clickTimer = setTimeout(() => {
+    clickCount = 0;
+  }, 400);
+
+});
+
+function startEditing() {
+  isEditing = true;
+
+  errorCode.contentEditable = "true";
+  errorCode.classList.add("editing");
+  errorCode.setAttribute("aria-readonly", "false");
+
+  errorCode.focus();
+
+
+  const selection = window.getSelection();
+  const range = document.createRange();
+
+  range.selectNodeContents(errorCode);
+  range.collapse(false);
+
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+function finishEditing() {
+
+  if (!isEditing) return;
+
+  isEditing = false;
+
+  let value = errorCode.textContent
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "");
+
+  if (!["404", "game"].includes(value)) {
+    value = "404";
+  }
+
+  errorCode.textContent = value;
+
+  errorCode.contentEditable = "false";
+  errorCode.classList.remove("editing");
+  errorCode.setAttribute("aria-readonly", "true");
+
+  changeMode(value);
+}
+
+errorCode.addEventListener("keydown", e => {
+
+  if (!isEditing) return;
+
+  if (e.key === "Enter") {
+    e.preventDefault();
+    errorCode.blur();
+  }
+
+  if (e.key === "Escape") {
+    errorCode.textContent = "404";
+    errorCode.blur();
+  }
+
+});
+
+errorCode.addEventListener("blur", finishEditing);
+
+
+
+function changeMode(mode) {
+
+  if (mode === "game") {
+
+    errorSection.style.display = "none";
+    separator.style.display = "none";
+
+    gameSection.classList.add("active");
+
+    resetGame();
+
+  } else {
+
+    stopGame();
+
+    gameSection.classList.remove("active");
+
+    errorSection.style.display = "flex";
+    separator.style.display = "block";
+
+    // 404を画面に戻す
+    errorCode.textContent = "404";
+  }
+}
+
+/* ゲームから404へ戻る */
+
+document.getElementById("backToError")
+  .addEventListener("click", () => {
+
+    errorCode.textContent = "404";
+
+    changeMode("404");
+
+  });
+
+/* =====================================
+   エラー画面ボタン
+===================================== */
+
+function retry() {
+  location.reload();
+}
+
+function goBack() {
+  if (history.length > 1) {
+    history.back();
+  } else {
+    location.href = "/";
+  }
+}
+
+
+
+const field = document.getElementById("gameField");
+const message = document.getElementById("gameMessage");
+
+const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
+const bestDisplay = document.getElementById("best");
+
+let score = 0;
+let time = 30;
+let playing = false;
+
+let spawnTimer = null;
+let countdownTimer = null;
+let targets = new Set();
+
+let best = Number(
+  localStorage.getItem("piyoBest") || 0
+);
+
+bestDisplay.textContent = best;
+
+const items = ["🔵", "✨", "🌟", "💎"];
+
+
+
+function resetGame() {
+
+  stopGame();
+
+  score = 0;
+  time = 30;
+
+  scoreDisplay.textContent = "0";
+  timeDisplay.textContent = "30";
+
+  document.getElementById("messageTitle").textContent =
+    "星を集めてみよう！ ✨";
+
+  document.getElementById("messageText").textContent =
+    "30秒間で何個集められるかな？";
+
+  document.getElementById("startButton").textContent =
+    "ゲームスタート";
+
+  message.style.display = "flex";
+}
+
+function startGame() {
+
+  if (playing) return;
+
+  score = 0;
+  time = 30;
+
+  playing = true;
+
+  scoreDisplay.textContent = "0";
+  timeDisplay.textContent = "30";
+
+  message.style.display = "none";
+
+  clearTargets();
+
+  spawnTimer = setInterval(createTarget, 650);
+
+  countdownTimer = setInterval(() => {
+
+    if (!playing) return;
+
+    time--;
+
+    timeDisplay.textContent = time;
+
+    if (time <= 0) {
+      endGame();
+    }
+
+  }, 1000);
+
+}
+
+function createTarget() {
+
+  if (!playing) return;
+
+  const target = document.createElement("div");
+
+  target.className = "target";
+
+  target.textContent =
+    items[Math.floor(Math.random() * items.length)];
+
+  const maxX = Math.max(0, field.clientWidth - 45);
+
+  target.style.left =
+    Math.random() * maxX + "px";
+
+  const duration = 2.1 + Math.random() * 1.1;
+
+  target.style.animationDuration = duration + "s";
+
+  targets.add(target);
+
+  field.appendChild(target);
+
+  target.addEventListener("pointerdown", e => {
+
+    e.preventDefault();
+
+    if (!playing || !targets.has(target)) return;
+
+    score++;
+
+    scoreDisplay.textContent = score;
+
+    showPoint(
+      target.offsetLeft + 15,
+      target.offsetTop
+    );
+
+    removeTarget(target);
+
+  });
+
+  setTimeout(() => {
+    removeTarget(target);
+  }, duration * 1000 + 100);
+
+}
+
+function removeTarget(target) {
+
+  targets.delete(target);
+
+  target.remove();
+
+}
+
+function clearTargets() {
+
+  targets.forEach(target => target.remove());
+
+  targets.clear();
+
+}
+
+function showPoint(x, y) {
+
+  const pop = document.createElement("div");
+
+  pop.className = "score-pop";
+  pop.textContent = "+1";
+
+  pop.style.left = x + "px";
+  pop.style.top = y + "px";
+
+  field.appendChild(pop);
+
+  setTimeout(() => pop.remove(), 650);
+
+}
+
+function endGame() {
+
+  playing = false;
+
+  clearInterval(spawnTimer);
+  clearInterval(countdownTimer);
+
+  spawnTimer = null;
+  countdownTimer = null;
+
+  clearTargets();
+
+  if (score > best) {
+
+    best = score;
+
+    localStorage.setItem("piyoBest", best);
+
+    bestDisplay.textContent = best;
+
+  }
+
+  document.getElementById("messageTitle").textContent =
+    score >= 25 ? "すごい！高得点！ 🎉" :
+    score >= 10 ? "いい感じ！ ✨" :
+    "ゲーム終了！";
+
+  document.getElementById("messageText").textContent =
+    `今回のスコアは ${score} 点！`;
+
+  document.getElementById("startButton").textContent =
+    "もう一度遊ぶ";
+
+  message.style.display = "flex";
+
+}
+
+function stopGame() {
+
+  playing = false;
+
+  clearInterval(spawnTimer);
+  clearInterval(countdownTimer);
+
+  spawnTimer = null;
+  countdownTimer = null;
+
+  clearTargets();
+
+}
+
+
+document.getElementById("startButton")
+  .addEventListener("click", startGame);
+
+</script>
+
+</body>
+</html>
