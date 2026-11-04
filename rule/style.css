@@ -1,0 +1,44 @@
+:root{--blue:#65c9eb;--dark:#38566b}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{min-height:100vh;padding:35px 16px;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;color:var(--dark);
+  background:radial-gradient(circle at 15% 20%,#d8f5ff,transparent 35%),radial-gradient(circle at 85% 80%,#d9f4ff,transparent 35%),#f8fdff;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+.bg-circle{position:fixed;border-radius:50%;background:rgba(112,210,243,.12);pointer-events:none}
+.c1{width:300px;height:300px;top:-120px;right:-80px}
+.c2{width:220px;height:220px;bottom:-100px;left:-60px}
+.sparkle{position:fixed;color:#8bd9f2;animation:float 4s ease-in-out infinite;pointer-events:none}
+.s1{top:17%;left:13%;font-size:25px}.s2{top:70%;right:14%;font-size:19px}.s3{top:28%;right:20%;font-size:15px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.container{width:100%;max-width:850px;background:rgba(255,255,255,.94);border:1px solid rgba(115,202,234,.25);border-radius:30px;padding:35px;box-shadow:0 20px 70px rgba(74,163,196,.12);animation:appear .7s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:center;gap:35px;padding:5px 10px 30px}
+.character-frame{flex:0 0 220px;width:220px;height:220px;border-radius:50%;padding:9px;background:linear-gradient(145deg,#b9edff,#e9faff);box-shadow:0 12px 35px rgba(75,181,217,.16);animation:charFloat 4s ease-in-out infinite}
+.character{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;border:4px solid #fff;pointer-events:none}
+@keyframes charFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.content{flex:1;min-width:0}
+.label{display:inline-flex;gap:7px;background:#e8f8ff;color:#399ec6;padding:7px 14px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:900;line-height:1.2;color:#62c7e9;text-shadow:3px 4px 0 #dff6ff;word-break:break-word}
+.description{font-size:13px;line-height:2;color:#8298a7;margin-top:12px;white-space:pre-wrap;word-break:break-word}
+.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.buttons:empty{display:none}
+.btn{display:inline-block;text-decoration:none;border-radius:11px;padding:12px 17px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#73d2f1,#55b8e1);box-shadow:0 5px 15px rgba(77,182,220,.2);transition:.2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.separator{height:1px;background:#edf5f8;margin:5px 0 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:9px 16px;font-size:12px;font-weight:700;color:#6394aa;background:#f0f9fc;transition:.2s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,#73d2f1,#55b8e1);box-shadow:0 5px 15px rgba(77,182,220,.2)}
+.panel{animation:appear .45s ease both}
+.cat{margin-bottom:22px}
+.cat h2{font-size:16px;font-weight:800;margin-bottom:10px}
+.rule-list{list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:9px}
+.rule-list li{counter-increment:r;position:relative;padding:13px 16px 13px 52px;background:#f4fbfe;border:1px solid #e1f3fa;border-radius:14px;font-size:13px;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.rule-list li::before{content:counter(r);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:#65c9eb}
+.empty{padding:20px;text-align:center;color:#8aa9b9;font-size:13px}
+.updated{margin-top:20px;text-align:right;font-size:11px;color:#99adba}
+@media (max-width:640px){.container{padding:24px 18px}.head{flex-direction:column;text-align:center;gap:20px}.character-frame{flex-basis:auto;width:170px;height:170px}.buttons{justify-content:center}.updated{text-align:center}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+[hidden]{display:none!important}
