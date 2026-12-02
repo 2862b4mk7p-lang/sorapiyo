@@ -13,7 +13,7 @@ var SITE_CONFIG = {
 
   // ---- 一言・サイト設定を読み込む先 ---------------------------------
   hitokoto: {
-    api: "https://api-sorapiyo.nekobox.jp/",            // ★WorkerのURLを入れる（例 "https://hitokoto.xxxx.workers.dev"）
+    api: "https://api.sorapiyo.nekobox.jp/",            // ★WorkerのURLを入れる（例 "https://hitokoto.xxxx.workers.dev"）
                         //   空だと、一言は hitokoto.json、他の内容はHTMLに書いてある初期のものを表示
     file: "hitokoto.json",
     fallback: "えらー"   // 一言が読めなかったときに出す文
